@@ -4,7 +4,7 @@ Last updated 30 Dec 2026. This page updates itself once a day.
 
 | Price | Latest | Date | Change | 30-day average |
 |---|---|---|---|---|
-| **Nord Pool day-ahead power** (£ per MWh) | **£84** | 30 Dec 2026 | up £21 on the day | £154 |
+| **Nord Pool day-ahead power** (£ per MWh) | **£112** | 31 Dec 2026 | up £27 on the day | £152 |
 | **LME aluminium** (£ per tonne) | **£2,335** ($3,093) | November 2026 average | up £32 on the month | |
 
 ![Charts of the prices](chart.svg)
