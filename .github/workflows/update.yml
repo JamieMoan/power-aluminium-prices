@@ -1,0 +1,42 @@
+name: Update prices
+
+on:
+  schedule:
+    - cron: "23 12 * * *"   # every day at 12:23 UTC, after Nord Pool's prices for tomorrow are out
+  workflow_dispatch:         # adds a "Run workflow" button
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Collect prices and redraw the page
+        run: python3 update.py
+      - name: Save the changes
+        run: |
+          git config user.name "price-tracker"
+          git config user.email "price-tracker@users.noreply.github.com"
+          git add prices.csv README.md
+          for f in chart.svg lme.csv; do if [ -f $f ]; then git add $f; fi; done
+          git diff --cached --quiet || (git commit -m "Update prices" && git push)
+      - name: Pack the web page
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Publish the web page
+        id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Mark the run as failed if a price was missing
+        run: test ! -f failed.flag
